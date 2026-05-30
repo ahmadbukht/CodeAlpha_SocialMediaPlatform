@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectAlpha - Social Media</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo"><i class="fas fa-infinity"></i> ConnectAlpha</a>
+        <div class="header-search" style="position:relative">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Search users...">
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+        <div class="header-actions">
+          <div id="user-avatar" class="hidden" style="cursor:pointer" onclick="location.href=profileHref()"></div>
+          <a href="/profile.html" class="hidden" id="profile-link" style="font-weight:600;font-size:0.88rem;color:var(--text-muted)">My Profile</a>
+          <a href="/login.html" class="btn-auth" id="auth-btn">Login</a>
+          <button class="btn-auth hidden" id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="main-layout">
+      <!-- Left Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card" id="user-sidebar-card">
+          <div id="user-sidebar">
+            <p style="color:var(--text-muted);font-size:0.9rem">
+              <a href="/login.html" style="color:var(--primary);font-weight:600">Sign in</a> to post, like, and follow people.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Feed -->
+      <main>
+        <!-- Composer -->
+        <div class="composer" id="composer">
+          <div class="composer-top">
+            <div id="composer-avatar"></div>
+            <textarea id="post-content" placeholder="What's on your mind?" rows="3" maxlength="500"></textarea>
+          </div>
+          <div class="composer-actions">
+            <span class="char-count" id="char-count">0/500</span>
+            <button class="btn btn-primary" id="post-btn" onclick="createPost()"><i class="fas fa-paper-plane"></i> Post</button>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="feed" onclick="switchTab('feed')"><i class="fas fa-home"></i> Feed</button>
+          <button class="tab-btn" data-tab="explore" onclick="switchTab('explore')"><i class="fas fa-compass"></i> Explore</button>
+        </div>
+
+        <!-- Posts -->
+        <div id="posts-container">
+          <div class="loading"><div class="spinner"></div><br>Loading...</div>
+        </div>
+      </main>
+
+      <!-- Right Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-card">
+          <h3><i class="fas fa-users"></i> Who to Follow</h3>
+          <div id="suggestions">
+            <p style="color:var(--text-muted);font-size:0.85rem">Search for users to follow.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>&copy; 2024 ConnectAlpha &mdash; CodeAlpha Full Stack Internship Task 2</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/feed.js"></script>
+  <script>
+    function profileHref() {
+      const u = getUser();
+      return u ? `/profile.html?u=${u.username}` : '/login.html';
+    }
+
+    // Set up composer avatar and user sidebar
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = getUser();
+      if (user) {
+        document.getElementById('composer-avatar').innerHTML = createAvatar(user.username, user.avatar_color, 'md');
+        document.getElementById('user-sidebar').innerHTML = `
+          ${createAvatar(user.username, user.avatar_color, 'lg')}
+          <h3 style="margin-top:12px;font-size:1rem">${user.username}</h3>
+          <a href="/profile.html?u=${user.username}" class="btn btn-outline btn-sm" style="margin-top:10px;width:100%;justify-content:center">
+            <i class="fas fa-user"></i> View Profile
+          </a>`;
+      }
+    });
+  </script>
+</body>
+</html>

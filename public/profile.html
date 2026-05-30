@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile - ConnectAlpha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="/" class="logo"><i class="fas fa-infinity"></i> ConnectAlpha</a>
+        <div class="header-search" style="position:relative">
+          <i class="fas fa-search"></i>
+          <input type="text" id="search-input" placeholder="Search users...">
+          <div class="search-results hidden" id="search-results"></div>
+        </div>
+        <div class="header-actions">
+          <a href="/" style="font-weight:600;font-size:0.88rem;color:var(--text-muted)"><i class="fas fa-home"></i> Feed</a>
+          <a href="/login.html" class="btn-auth" id="auth-btn">Login</a>
+          <button class="btn-auth hidden" id="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container" style="padding-top:24px;padding-bottom:60px;max-width:680px">
+    <div id="profile-container">
+      <div class="loading"><div class="spinner"></div><br>Loading profile...</div>
+    </div>
+    <div id="user-posts" style="margin-top:20px"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>&copy; 2024 ConnectAlpha &mdash; CodeAlpha Full Stack Internship Task 2</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

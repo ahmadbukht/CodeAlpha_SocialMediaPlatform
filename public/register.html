@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - ConnectAlpha</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <a href="/" class="logo" style="display:inline-flex;margin-bottom:24px;font-size:1.2rem"><i class="fas fa-infinity"></i> ConnectAlpha</a>
+      <h2>Join ConnectAlpha</h2>
+      <p class="subtitle">Create your account and start connecting</p>
+      <div class="error-msg" id="error-msg"></div>
+      <form id="register-form">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" id="username" placeholder="johndoe" required minlength="3" maxlength="20">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="password" placeholder="Min. 6 characters" required minlength="6">
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" style="font-size:1rem;padding:12px">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+      <div class="auth-footer">Already have an account? <a href="/login.html">Sign in</a></div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    if (isLoggedIn()) location.href = '/';
+    document.getElementById('register-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      const errEl = document.getElementById('error-msg');
+      errEl.classList.remove('show');
+      const btn = e.target.querySelector('button');
+      btn.disabled = true; btn.textContent = 'Creating account...';
+      const res = await fetch('/api/auth/register', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          username: document.getElementById('username').value,
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (res.ok) {
+        localStorage.setItem('ca_token', data.token);
+        localStorage.setItem('ca_user', JSON.stringify(data.user));
+        location.href = '/';
+      } else {
+        errEl.textContent = data.error; errEl.classList.add('show');
+        btn.disabled = false; btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
